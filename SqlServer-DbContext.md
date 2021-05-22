@@ -12,7 +12,7 @@ ASP.NET CORE 配置 Service：
 ```csharp
 public void ConfigureServices(IServiceCollection services)
 {
-	//...
+    //...
 	
     services.AddScoped<Chloe.IDbContext>((serviceProvider) =>
     {
