@@ -32,3 +32,4 @@
 * [安装](https://github.com/shuxinqin/Chloe/wiki/Install)
 * [性能评测](https://github.com/shuxinqin/Chloe/wiki/Performance)
 * [常见问题](https://github.com/shuxinqin/Chloe/wiki/Home)
+* [更新日志](https://github.com/shuxinqin/Chloe/wiki/Upgrade-notes)
