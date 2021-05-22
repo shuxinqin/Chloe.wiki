@@ -61,12 +61,12 @@ person_city_province.Select((person, city, province) => new
 dbContext.JoinQuery<Person, City, Province>((person, city, province) => new object[] 
 {
     JoinType.LeftJoin, person.CityId == city.Id,          /* 表 Person 和 City 进行Left连接 */
-    JoinType.LeftJoin, city.ProvinceId == province.Id   /* 表 City 和 Province 进行Left连接 */
+    JoinType.LeftJoin, city.ProvinceId == province.Id     /* 表 City 和 Province 进行Left连接 */
 })
 .Select((person, city, province) => new { Person = person, City = city, Province = province })  /* 投影成匿名对象 */
 .Where(a => a.Person.Id > -1)     /* 进行条件过滤 */
 .OrderByDesc(a => a.Person.Age)   /* 排序 */
-.TakePage(1, 20)                /* 分页 */
+.TakePage(1, 20)                  /* 分页 */
 .ToList();
 ```
 **超过5个表连接**
