@@ -1,4 +1,4 @@
-> 基本用法
+> **基本用法**
 * [类型映射](https://github.com/shuxinqin/Chloe/wiki/Mapping)
 * [实体特性](https://github.com/shuxinqin/Chloe/wiki/Annotations)
 * [实体定义](https://github.com/shuxinqin/Chloe/wiki/Entity)
@@ -19,7 +19,7 @@
 * [存储过程(Oracle)](https://github.com/shuxinqin/Chloe/wiki/Oracle-procedure)
 * [事务](https://github.com/shuxinqin/Chloe/wiki/Transaction)
 * [常用函数](https://github.com/shuxinqin/Chloe/wiki/Methods)
-> 使用进阶
+> **使用进阶**
 * [Fluent Mapping](https://github.com/shuxinqin/Chloe/wiki/Fluent-mapping)
 * [复杂查询](https://github.com/shuxinqin/Chloe/wiki/Complex-query)
 * [动态排序](https://github.com/shuxinqin/Chloe/wiki/Dynamic-order)
@@ -28,7 +28,7 @@
 * [自定义函数](https://github.com/shuxinqin/Chloe/wiki/Custom-function)
 * [方法解析器](https://github.com/shuxinqin/Chloe/wiki/Method-handler)
 * [使用扩展](https://github.com/shuxinqin/Chloe/wiki/Chloe.Extension)
-> 其它
+> **其它**
 * [安装](https://github.com/shuxinqin/Chloe/wiki/Install)
 * [性能评测](https://github.com/shuxinqin/Chloe/wiki/Performance)
 * [常见问题](https://github.com/shuxinqin/Chloe/wiki/FQA)
