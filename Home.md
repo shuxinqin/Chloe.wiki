@@ -69,7 +69,7 @@ A: 没有。
 
 **Q: 传入一个实体，如何更新部分字段？**
 
-A: 请移步 http://www.52chloe.com/Wiki/Document/3432725391804989440
+A: 请移步 https://github.com/shuxinqin/Chloe/wiki/Chloe.Extension
 
 **Q: 使用过程遇上问题，无法在文档上找到解决方案怎么办？**
 
