@@ -28,7 +28,7 @@ A: 通过配置 MappingType 处理参数类型，参考 https://github.com/shuxi
 
 A: v4.0以上支持，具体用法参考 github 上的 demo [https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo](https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo "https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo")。
 
-**Q: 是否支持原生sql查询以及执行原生sql命令？**
+**Q: 是否支持原生 sql 查询以及执行原生 sql 命令？**
 
 A: 支持，请查看 DbContext.Session 对象。
 
