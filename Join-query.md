@@ -30,9 +30,9 @@ var result = view.Where(a => a.Person.Id == 1).ToList();
    WHERE [Person].[Id] = 1
  */
  
- /* 如果不想返回所有字段，得到 IQuery 对象后可以进一步 Select 指定的字段提高查询性能 
-  * ##推荐使用此方式##
-  */
+/* 如果不想返回所有字段，得到 IQuery 对象后可以进一步 Select 指定的字段提高查询性能 
+ * ##推荐使用此方式##
+ */
 var result1 = view.Where(a => a.Person.Id == 1)
                 .Select(a => new { PersonId = a.Person.Id, PersonName = a.Person.Name, CityName = a.City.Name, ProvinceName = a.Province.Name })
                 .ToList();
