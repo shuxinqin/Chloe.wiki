@@ -83,5 +83,5 @@ A: 不会，只要你还能访问这个网站，就表明这个框架还活着�
 
 A: 不收费。当然你也可以施舍点零花钱给作者植发，作者绝绝绝对不会拒绝
 
-[![微信支付](http://www.52chloe.com/Content/images/mywxskqrcode.jpg "微信支付")](http://www.52chloe.com/Content/images/mywxskqrcode.jpg "微信支付")
+[![微信支付](https://user-images.githubusercontent.com/11437679/119214112-ced94a00-baf6-11eb-8e53-4b9cf1d51ab2.jpg "微信支付")](https://user-images.githubusercontent.com/11437679/119214112-ced94a00-baf6-11eb-8e53-4b9cf1d51ab2.jpg "微信支付")
 ***
