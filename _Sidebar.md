@@ -20,6 +20,15 @@
 * [事务](https://github.com/shuxinqin/Chloe/wiki/Transaction)
 * [常用函数](https://github.com/shuxinqin/Chloe/wiki/Methods)
 > 使用进阶
-* [Fluent Mapping](https://github.com/shuxinqin/Chloe/wiki/_Sidebar/_edit)
+* [Fluent Mapping](https://github.com/shuxinqin/Chloe/wiki/Fluent-mapping)
+* [复杂查询](https://github.com/shuxinqin/Chloe/wiki/Complex-query)
+* [动态排序](https://github.com/shuxinqin/Chloe/wiki/Dynamic-order)
+* [拦截器](https://github.com/shuxinqin/Chloe/wiki/Interceptor)
+* [过滤器](https://github.com/shuxinqin/Chloe/wiki/Filter)
+* [自定义函数](https://github.com/shuxinqin/Chloe/wiki/Custom-function)
+* [方法解析器](https://github.com/shuxinqin/Chloe/wiki/Method-handler)
+* [使用扩展](https://github.com/shuxinqin/Chloe/wiki/Chloe.Extension)
 > 其它
-* [安装](https://github.com/shuxinqin/Chloe/wiki/_Sidebar/_edit)
+* [安装](https://github.com/shuxinqin/Chloe/wiki/Install)
+* [性能评测](https://github.com/shuxinqin/Chloe/wiki/Performance)
+* [常见问题](https://github.com/shuxinqin/Chloe/wiki/FQA)
