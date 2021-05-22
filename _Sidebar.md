@@ -16,7 +16,7 @@
 * [更新数据](https://github.com/shuxinqin/Chloe/wiki/Update)
 * [删除数据](https://github.com/shuxinqin/Chloe/wiki/Delete)
 * [存储过程](https://github.com/shuxinqin/Chloe/wiki/Procedure)
-* [存储过程(Oracle)](https://github.com/shuxinqin/Chloe/wiki/Procedure-Oracle)
+* [存储过程(Oracle)](https://github.com/shuxinqin/Chloe/wiki/Oracle-procedure)
 * [事务](https://github.com/shuxinqin/Chloe/wiki/Transaction)
 * [常用函数](https://github.com/shuxinqin/Chloe/wiki/Methods)
 > 使用进阶
