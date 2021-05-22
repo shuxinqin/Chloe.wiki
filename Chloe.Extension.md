@@ -2,7 +2,7 @@
 框架提供了许多实用的扩展方法，**需要引用 Chloe.Extension.dll**，同时也要 **using Chloe;**，nuget 安装命令：**Install-Package Chloe.Extension**
 
 #### 快速映射：
-MapTo 扩展方法可实现**实体**与 Model 间快速映射。
+MapTo 扩展方法可实现**实体与 Model 间快速映射**。
 ```csharp
 /* 只查询 PersonModel 中有的字段 */
 List<PersonModel> personModels = context.Query<Person>().MapTo<PersonModel>().ToList();
