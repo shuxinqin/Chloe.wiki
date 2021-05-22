@@ -27,7 +27,7 @@
 * [过滤器](https://github.com/shuxinqin/Chloe/wiki/Filter)
 * [自定义函数](https://github.com/shuxinqin/Chloe/wiki/Custom-function)
 * [方法解析器](https://github.com/shuxinqin/Chloe/wiki/Method-handler)
-* [使用扩展](https://github.com/shuxinqin/Chloe/wiki/Chloe.Extension)
+* [实用扩展](https://github.com/shuxinqin/Chloe/wiki/Chloe.Extension)
 > **其它**
 * [安装](https://github.com/shuxinqin/Chloe/wiki/Install)
 * [性能评测](https://github.com/shuxinqin/Chloe/wiki/Performance)
