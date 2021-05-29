@@ -52,7 +52,7 @@ A: 支持，具体用法看文档。
 
 A: 支持（v3.3以上），用法如下：
 ```csharp
-q.Select(a=> Case.When(a.Gender == Gender.Man).Then("Man").When(a.Gender == Gender.Woman).Then("Woman").Else(null));
+q.Select(a => Case.When(a.Gender == Gender.Man).Then("Man").When(a.Gender == Gender.Woman).Then("Woman").Else(null));
 ```
 
 **Q: 是否支持多主键？**
