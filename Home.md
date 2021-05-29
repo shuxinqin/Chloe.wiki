@@ -5,7 +5,7 @@ A: 请查看 ex.Message、ex.StackTrace 以及 ex.InnerException.Message、ex.In
 
 **泰拳警告:** 经过多年更新和迭代，Chloe.ORM 已经十分稳定，根据以往排错经验，使用 Chloe.ORM 过程遇上问题的十有八九是开发者自己使用的姿势不对所致，因此遇上问题/异常一定要先自己尝试解决，**仔细查看使用文档和参考 github 上的 [demo](https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo "demo")（基本覆盖了所有用法）**，这才是最有效率的途径！
 
-**Q: 查询如 q.Where(a=> a.Name == "Chloe") 为什么生成的不是参数化 sql ？**
+**Q: 查询如 q.Where(a => a.Name == "Chloe") 为什么生成的不是参数化 sql ？**
 
 A: 因为框架内部解析 lambda 时对于常量（ConstantExpression）不做参数化处理（刻意的，不要问为什么，问我也不告诉你），如需参数化，请使用变量，如：
 ```csharp
