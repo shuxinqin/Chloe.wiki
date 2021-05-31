@@ -77,7 +77,7 @@ A: github 是 Chloe.ORM 的主要交流社区，有问题请移步 https://githu
 
 **Q: Chloe.ORM 会停更么？**
 
-A: 不会，只要你还能访问这个网站，就表明这个框架还活着。
+A: 停更的话我会告诉你的。
 
 **Q: Chloe.ORM 是否收费？**
 
