@@ -73,7 +73,7 @@ A: 请移步 https://github.com/shuxinqin/Chloe/wiki/Chloe.Extension
 
 **Q: 使用过程遇上问题，无法在文档上找到解决方案怎么办？**
 
-A: github 是 Chloe.ORM 的主要交流社区，有问题请移步 https://github.com/shuxinqin/Chloe  留言，作者会及时给予回复。
+A: github 是 Chloe.ORM 的主要交流社区，有问题请移步 https://github.com/shuxinqin/Chloe/issues 留言，作者会及时给予回复。
 
 **Q: Chloe.ORM 会停更么？**
 
