@@ -10,7 +10,7 @@ A: 请查看 ex.Message、ex.StackTrace 以及 ex.InnerException.Message、ex.In
 A: 因为框架内部解析 lambda 时对于常量（ConstantExpression）不做参数化处理（刻意的，不要问为什么，问我也不告诉你），如需参数化，请使用变量，如：
 ```csharp
 var name = "Chloe";
-q = q.Where(a=> a.Name == name);
+q = q.Where(a => a.Name == name);
 ...
 ```
 
@@ -26,13 +26,13 @@ A: 通过配置 MappingType 处理参数类型，参考 https://github.com/shuxi
 
 **Q: 是否支持导航属性/过滤器？**
 
-A: v4.0以上支持，具体用法参考 github 上的 demo [https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo](https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo "https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo")。
+A: v4.0 以上支持，具体用法参考 github 上的 demo [https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo](https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo "https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo")。
 
 **Q: 是否支持原生 sql 查询以及执行原生 sql 命令？**
 
 A: 支持，请查看 DbContext.Session 对象。
 
-**Q: 原生sql查询是否支持返回 dynamic？**
+**Q: 原生 sql 查询是否支持返回 dynamic？**
 
 A: 支持，IDbContext.SqlQuery<dynamic>(sql)。
 
