@@ -1,6 +1,6 @@
 > **基本用法**
 * [类型映射](Mapping)
-* [实体特性](https://github.com/shuxinqin/Chloe/wiki/Annotations)
+* [实体特性](Annotations)
 * [实体定义](https://github.com/shuxinqin/Chloe/wiki/Entity)
 * [MsSqlContext](https://github.com/shuxinqin/Chloe/wiki/SqlServer-DbContext)
 * [MySqlContext](https://github.com/shuxinqin/Chloe/wiki/MySql-DbContext)
