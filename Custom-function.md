@@ -1,4 +1,4 @@
-# 用户自定义函数
+# 函数映射
 **1. 创建数据库函数**
 ```sql
  CREATE FUNCTION [MyFunction](@id int)
