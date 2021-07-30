@@ -23,4 +23,5 @@ public class DbFunctions
 ```csharp
 query.Select(a => new { str = DbFunctions.MyFunction(a.Id) };
 ```
+**注：DbFunctionAttribute 可以映射到自定义函数，亦可以映射到数据库函数**
 
