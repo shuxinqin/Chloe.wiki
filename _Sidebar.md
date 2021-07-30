@@ -25,7 +25,7 @@
 * [动态排序](Dynamic-order)
 * [拦截器](Interceptor)
 * [过滤器](Filter)
-* [自定义函数](Custom-function)
+* [函数映射](Custom-function)
 * [方法解析器](Method-handler)
 * [实用扩展](Chloe.Extension)
 > **其它**
