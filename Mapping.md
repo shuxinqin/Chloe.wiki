@@ -15,4 +15,4 @@
 | Guid  | uniqueidentifier  | varchar | - | uuid | GUID |
 | Enum  | int  | int | NUMBER(9,0) | int4 | INT |
 
-以上为框架内置支持类型，如需扩展支持更多类型，请参考 demo https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo/Program.cs#L54 。
+以上为框架内置支持类型，如需扩展支持更多类型，请参考 demo https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo/Program.cs#L64 。
