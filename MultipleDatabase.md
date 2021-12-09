@@ -27,7 +27,7 @@ public class DbContextB : MsSqlContext, IDbContextB
 ```
 **2. 注入 IOC**
 ```csharp
-public static class ServiceCollectionExtensions1
+public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddDatabase(this IServiceCollection services)
     {
