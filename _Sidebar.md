@@ -28,6 +28,7 @@
 * [函数映射](Custom-function)
 * [方法解析器](Method-handler)
 * [实用扩展](Chloe.Extension)
+* [连接多库](MultipleDatabase)
 > **其它**
 * [安装](Install)
 * [性能评测](Performance)
