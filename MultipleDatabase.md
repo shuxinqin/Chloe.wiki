@@ -1,4 +1,4 @@
-# 同时使用多库
+# 连接多库
 **1. 建立不同的上下文接口**
 ```csharp
 public interface IDbContextA : IDbContext
