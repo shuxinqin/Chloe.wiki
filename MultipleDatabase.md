@@ -51,8 +51,8 @@ public static class ServiceCollectionExtensions
 ```csharp
 public class YourRepository
 {
-    IDbContextA _dbContextA;
-    IDbContextB _dbContextB;
+    IDbContext _dbContextA;
+    IDbContext _dbContextB;
     public YourRepository(IDbContextA dbContextA, IDbContextB dbContextB)
     {
         this._dbContextA = dbContextA;
