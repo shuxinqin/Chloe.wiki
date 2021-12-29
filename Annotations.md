@@ -114,5 +114,4 @@ public class UpdateIgnoreAttribute : Attribute
 ```
 **Fluent Mapping**
 
-Chloe.ORM 亦支持 Fluent Mapping，具体参考：
-http://www.52chloe.com/Wiki/Document/1012941695404347392
+Chloe.ORM 亦支持 Fluent Mapping，具体参考：[Fluent-mapping](Fluent-mapping "Fluent-mapping")
