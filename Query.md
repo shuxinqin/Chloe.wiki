@@ -76,4 +76,4 @@ persons = dbContext.Query<Person>().Where(a => context.Query<City>().Where(c => 
    WHERE Exists (SELECT @P_0 AS [C] FROM [City] AS [City] WHERE [City].[Id] = [Person].[CityId])
  */
 ```
-更多用法请查看[使用进阶](/Complex-query "使用进阶")。
+更多用法请查看[使用进阶](Complex-query "使用进阶")。
