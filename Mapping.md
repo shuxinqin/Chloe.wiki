@@ -10,7 +10,7 @@
 | double  | real  | double | BINARY_DOUBLE | float8 | DOUBLE |
 | decimal  | decimal  | decimal | NUMBER | decimal | NUMERIC |
 | bool  | bit  | int | NUMBER(9,0) | boolean | BOOL |
-| DateTime  | datetime  | datetime | DATE | timestamp | DATETIME |
+| DateTime  | datetime  | datetime | TIMESTAMP | timestamp | DATETIME |
 | string  | varchar/nvarchar  | varchar | VARCHAR/NVARCHAR2 | varchar | VARCHAR/NVARCHAR |
 | Guid  | uniqueidentifier  | varchar | - | uuid | GUID |
 | Enum  | int  | int | NUMBER(9,0) | int4 | INT |
