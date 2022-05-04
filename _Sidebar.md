@@ -9,6 +9,7 @@
 * [PostgreSQLContext](PostgreSQL-DbContext)
 * [基本查询](Query)
 * [连接查询](Join-query)
+* [导航属性](Navigation-query)
 * [分组查询](Group-query)
 * [聚合查询](Aggregate-query)
 * [Sql查询](wiki/Sql-query)
