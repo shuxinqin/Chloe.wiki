@@ -15,4 +15,10 @@ List<Province> results = dbContext.Query<Province>().IncludeMany(a => a.Cities).
 ```
 通过 IncludeMany 方法可以将关联的属性集合（Cities，Persons）查出来。
 
+**查询所有导航属性：**
+```csharp
+List<Province> results = dbContext.Query<Person>().IncludeAll().ToList();
+```
+通过 IncludeAll 方法可以将关联的所有属性查出来，避免了一个一个的调用 Include 或 IncludeMany 方法。
+
 更详细用法请参考 github 上的 [demo](https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo "demo") 。
