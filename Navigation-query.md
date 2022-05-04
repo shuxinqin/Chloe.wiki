@@ -7,12 +7,12 @@ Chloe 除了支持连接查询外，还支持导航属性查询。
 ```csharp
 List<Persion> results = dbContext.Query<Person>().Include(a => a.City).ThenInclude(a => a.Province).ToList();
 ```
-通过 Include 可以将关联的表内容（City，Province）查出来。
+通过 Include 方法可以将关联的表内容（City，Province）查出来。
 
 **一对多导航：**
 ```csharp
 List<Province> results = dbContext.Query<Province>().IncludeMany(a => a.Cities).ThenIncludeMany(a => a.Persons).ToList();
 ```
-通过 IncludeMany 可以将关联的属性集合（Cities，Persons）查出来。
+通过 IncludeMany 方法可以将关联的属性集合（Cities，Persons）查出来。
 
 更详细用法请参考 github 上的 [demo](https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo "demo") 。
