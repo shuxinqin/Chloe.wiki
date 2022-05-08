@@ -20,7 +20,7 @@
 * [存储过程(Oracle)](Oracle-procedure)
 * [事务](Transaction)
 * [常用函数](Methods)
-* [分库分表](sharding)
+* [分库分表](Sharding)
 > **使用进阶**
 * [Fluent Mapping](Fluent-mapping)
 * [复杂查询](Complex-query)
