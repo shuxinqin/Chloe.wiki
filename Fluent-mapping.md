@@ -52,6 +52,7 @@ public class Province
 }
 ```
 **2. 创建映射关系**
+
 创建继承于 Chloe.Entity.EntityTypeBuilder<TEntity> 的类。
 ```csharp
 public class PersonMap : EntityTypeBuilder<Person>
@@ -109,6 +110,7 @@ public class ProvinceMap : EntityTypeBuilder<Province>
 }
 ```
 **3. 注册 EntityMap**
+
 在应用程序启动时注册 EntityMap。
 ```csharp
 DbConfiguration.UseTypeBuilders(typeof(PersonMap));
