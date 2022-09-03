@@ -16,6 +16,12 @@ q = q.Where(a => a.Name == name);
 
 **Tip:** 自行拼接 lambda 表达式树的注意了， **_千万不要用 ConstantExpression 包装你的变量，否则会生成非参数化 sql，存在 sql 注入风险！！！_** 包装变量方式参考这个 MakeWrapperAccess 方法：https://github.com/shuxinqin/Chloe/blob/master/src/Chloe/Extensions/ExpressionExtension.cs#L117
 
+**Q: int/long 类型非自增主键，为什么插入失败？**
+
+A: 框架针对主键有一些默认规则：
+1. 如果一个实体没显示指定主键，Chloe 默认选择名为 Id 的属性（如果存在）作为主键。
+2. 如果实体没有显式指定任何自增列并且主键为 Int16、Int32 或者 Int64 类型，则会默认主键为自增列。如若不是自增列，可使用特性 NonAutoIncrementAttribute 标记。
+
 **Q: 关于 string 类型属性**
 
 A: 对于区分 varchar 和 nvarchar 类型的数据库（SqlServer、Oracle等），如果数据字段是 varchar 类型，建议把属性的 DbType 设置为 DbType.AnsiString，否则某些情况下查询会出现类型转换，导致索引失效。
