@@ -20,7 +20,7 @@ q = q.Where(a => a.Name == name);
 
 A: 框架针对主键有一些默认规则：
 1. 如果一个实体没显示指定主键，Chloe 默认选择名为 Id 的属性（如果存在）作为主键。
-2. 如果实体没有显式指定任何自增列并且主键为 Int16、Int32 或者 Int64 类型，则会默认主键为自增列。如若不是自增列，可使用特性 NonAutoIncrementAttribute 标记。
+2. 如果实体没有显式指定任何自增列并且主键为 Int16、Int32 或者 Int64 类型，则会默认主键为自增列。如若不是自增列，需使用特性 NonAutoIncrementAttribute 标记。
 
 **Q: 关于 string 类型属性**
 
