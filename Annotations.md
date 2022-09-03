@@ -21,7 +21,7 @@ Name：映射的列名，如不指定，则默认使用属性名。
 
 IsPrimaryKey：指示列是否为主键，默认为 false。
 
-**注1：1. 如果一个实体没显示指定主键，Chloe 默认选择名为 Id 的属性（如果存在）作为主键。2. 如果实体没有显式指定任何自增列并且主键为 Int16、Int32 或者 Int64 类型，则会默认主键为自增列。如若不是自增列，可使用特性 NonAutoIncrementAttribute 标记**。
+**注1：1. 如果一个实体没显示指定主键，Chloe 默认选择名为 Id 的属性（如果存在）作为主键。2. 如果实体没有显式指定任何自增列并且主键为 Int16、Int32 或者 Int64 类型，则会默认主键为自增列。如若不是自增列，需使用特性 NonAutoIncrementAttribute 标记**。
 
 **注2：对于区分 varchar 和 nvarchar 类型的数据库（SqlServer、Oracle等），如果数据字段是 varchar 类型，建议把属性的 DbType 设置为 DbType.AnsiString，否则某些情况下查询会出现类型转换，导致索引失效**。
 ```csharp
