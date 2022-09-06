@@ -12,7 +12,7 @@ q.Where(a => a.Id == 1).FirstOrDefault();
 ```
 **like 查询：**
 ```csharp
-//注：在lambda里使用常量不会参数化处理，使用时切记要将值以变量的形式传进lambda
+//注：在 lambda 里使用常量不会参数化处理，使用时切记要将值以变量的形式传进 lambda
 q.Where(a => a.Name.Contains("Chloe") || a.Name.StartsWith("C") || a.Name.EndsWith("e")).ToList();
 /*
  * SELECT [Person].[Name] AS [Name],[Person].[Gender] AS [Gender],[Person].[Age] AS [Age],[Person].[CityId] AS [CityId],[Person].[CreateTime] AS [CreateTime],[Person].[EditTime] AS [EditTime],[Person].[Id] AS [Id] 
@@ -68,7 +68,7 @@ q.Select(a => new { a.Name }).Distinct().ToList();
 **exists 查询：**
 ```csharp
 /* IQuery<T>.Any() 方法组合就会生成 exists 子查询 sql 语句 */
-persons = dbContext.Query<Person>().Where(a => context.Query<City>().Where(c => c.Id == a.CityId).Any()).ToList();
+persons = dbContext.Query<Person>().Where(a => dbContext.Query<City>().Where(c => c.Id == a.CityId).Any()).ToList();
 /*
  * String @P_0 = '1';
    SELECT [Person].[Name] AS [Name],[Person].[Gender] AS [Gender],[Person].[Age] AS [Age],[Person].[CityId] AS [CityId],[Person].[CreateTime] AS [CreateTime],[Person].[EditTime] AS [EditTime],[Person].[Id] AS [Id] 
