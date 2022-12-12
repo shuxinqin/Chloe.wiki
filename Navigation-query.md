@@ -5,7 +5,7 @@ Chloe 除了支持连接查询外，还支持导航属性查询。
 
 **一对一导航：**
 ```csharp
-List<Persion> results = dbContext.Query<Person>().Include(a => a.City).ThenInclude(a => a.Province).ToList();
+List<Person> results = dbContext.Query<Person>().Include(a => a.City).ThenInclude(a => a.Province).ToList();
 ```
 通过 Include 方法可以将关联的表内容（City，Province）查出来。
 
