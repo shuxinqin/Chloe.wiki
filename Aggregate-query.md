@@ -3,9 +3,10 @@ Chloe 可以像写 sql 一样实现聚合查询。
 ```csharp
 IQuery<Person> q = dbContext.Query<Person>();
 
-q.Select(a => Sql.Count()).First();
+//注：一定要 ToList()
+q.Select(a => Sql.Count()).ToList().First();
 /*
- * SELECT TOP (1) COUNT(1) AS [C] FROM [Person] AS [Person]
+ * SELECT COUNT(1) AS [C] FROM [Person] AS [Person]
  */
 
 /* 支持多个聚合函数 */
@@ -17,9 +18,9 @@ q.Select(a => new
     Max = Sql.Max(a.Age),
     Min = Sql.Min(a.Age),
     Average = Sql.Average(a.Age)
-}).First();
+}).ToList().First();
 /*
- * SELECT TOP (1) COUNT(1) AS [Count],COUNT_BIG(1) AS [LongCount],CAST(SUM([Person].[Age]) AS INT) AS [Sum],MAX([Person].[Age]) AS [Max],MIN([Person].[Age]) AS [Min],CAST(AVG([Person].[Age]) AS FLOAT) AS [Average] 
+ * SELECT COUNT(1) AS [Count],COUNT_BIG(1) AS [LongCount],CAST(SUM([Person].[Age]) AS INT) AS [Sum],MAX([Person].[Age]) AS [Max],MIN([Person].[Age]) AS [Min],CAST(AVG([Person].[Age]) AS FLOAT) AS [Average] 
    FROM [Person] AS [Person]
  */
 
