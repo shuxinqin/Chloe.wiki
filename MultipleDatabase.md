@@ -33,12 +33,12 @@ public static class ServiceCollectionExtensions
     {
         services.AddScoped<IDbContextA>(a =>
         {
-            return new DbContextA("connection string");
+            return new DbContextA("connection string A");
         });
 
         services.AddScoped<IDbContextB>(a =>
         {
-            return new DbContextB("connection string");
+            return new DbContextB("connection string B");
         });
 
         services.AddScoped<YourRepository>();
