@@ -28,4 +28,10 @@ dbContext.Delete<Person>(a => a.Age > 18);
 /*
  * DELETE [Person] WHERE [Person].[Age] > 18
  */
+
+/* 复杂条件删除 */
+dbContext.Delete<Person>(a => !dbContext.Query<City>().IgnoreAllFilters().Select(a => a.Id).ToList().Contains(a.CityId));
+/*
+ * DELETE FROM [Person] WHERE NOT ([Person].[CityId] IN (SELECT [City].[Id] AS [C] FROM [City] AS [City]))
+ */
 ```
