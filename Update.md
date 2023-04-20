@@ -46,7 +46,7 @@ dbContext.Update(person);
 
 该方式解决的问题是：1.指定列更新；2.批量更新；3.支持类似 Age=Age + 1 这样更新字段。用法如下：
 ```csharp
-/* tip：必须在 lambda 里写 new User() */
+/* tip：必须在 lambda 里写 new Person() */
 dbContext.Update<Person>(a => a.Id == 1, a => new Person()
 {
     Name = a.Name,
@@ -57,5 +57,16 @@ dbContext.Update<Person>(a => a.Id == 1, a => new Person()
 /*
  * UPDATE [Person] SET [Name]=[Person].[Name],[Age]=([Person].[Age] + 1),[Gender]=1,[EditTime]=GETDATE() 
    WHERE [Person].[Id] = 1
+ */
+
+//复杂条件以及复杂 set 更新
+this.DbContext.Update<Person>(a => a.Id == this.DbContext.Query<City>().Where(city => city.Id == a.Id).First().Id, a => new Person()
+{
+    Name = this.DbContext.Query<City>().Where(city => city.Id == a.Id).First().Name
+});
+/*
+ * UPDATE [Person] 
+   SET [Name]=(SELECT [City].[Name] AS [C] FROM [City] AS [City] WHERE [City].[Id] = [Person].[Id] LIMIT 1 OFFSET 0) 
+   WHERE ([Person].[Id] = (SELECT [City].[Id] AS [C] FROM [City] AS [City] WHERE [City].[Id] = [Person].[Id] LIMIT 1 OFFSET 0))
  */
 ```
