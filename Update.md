@@ -62,7 +62,7 @@ dbContext.Update<Person>(a => a.Id == 1, a => new Person()
 //复杂条件以及复杂 set 更新
 dbContext.Update<Person>(a => a.Id == dbContext.Query<City>().Where(city => city.Id == a.Id).First().Id, a => new Person()
 {
-    Name = this.DbContext.Query<City>().Where(city => city.Id == a.Id).First().Name
+    Name = dbContext.Query<City>().Where(city => city.Id == a.Id).First().Name
 });
 /*
  * UPDATE [Person] 
