@@ -14,7 +14,7 @@ q = q.Where(a => a.Name == name);
 ...
 ```
 
-**Tip:** 自行拼接 lambda 表达式树的注意了， **_千万不要用 ConstantExpression 包装你的变量，否则会生成非参数化 sql，存在 sql 注入风险！！！_** 包装变量方式参考这个 MakeWrapperAccess 方法：https://github.com/shuxinqin/Chloe/blob/master/src/Chloe/Extensions/ExpressionExtension.cs#L117
+**Tip:** 自行拼接 lambda 表达式树的注意了， **_千万不要用 ConstantExpression 包装你的变量，否则会生成非参数化 sql，存在 sql 注入风险！！！_** 包装变量方式参考这个 MakeWrapperAccess 方法：https://github.com/shuxinqin/Chloe/blob/master/src/Chloe/Extensions/ExpressionExtension.cs#L130
 
 **Q: int/long 类型非自增主键，为什么插入失败？**
 
