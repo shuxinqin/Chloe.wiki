@@ -30,7 +30,7 @@ g = g.Having(a => a.Age > 1 && Sql.Count() > 0);
 g.Select(a => new { a.Age, Count = Sql.Count(), Sum = Sql.Sum(a.Age), Max = Sql.Max(a.Age), Min = Sql.Min(a.Age), Avg = Sql.Average(a.Age) }).ToList();
 /*
  * SELECT [Person].[Age] AS [Age],COUNT(1) AS [Count],CAST(SUM([Person].[Age]) AS INTEGER) AS [Sum],MAX([Person].[Age]) AS [Max],MIN([Person].[Age]) AS [Min],CAST(AVG([Person].[Age]) AS REAL) AS [Avg]
- * FROM [Person] AS [Person] WHERE ([Person].[Id] > -100 AND [Person].[Id] > 0 AND [Person].[Id] > -1) 
+ * FROM [Person] AS [Person] WHERE [Person].[Id] > -1
  * GROUP BY [Person].[Age],[Person].[Id] HAVING ([Person].[Age] > 1 AND COUNT(1) > 0)
  */
 ```
