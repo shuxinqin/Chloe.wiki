@@ -8,7 +8,7 @@ IQuery<Person> q = this.DbContext.Query<Person>();
 List<Person> persons = q.Exclude(a => a.Name).ToList();
 /*
  * 生成的 sql 语句中不包含 Name 字段
- * SELECT [Person].[Gender] AS [Gender],[Person].[Age] AS [Age],[Person].[CityId] AS [CityId],[Person].[CreateTime] AS [CreateTime],[Person].[EditTime] AS [EditTime],[Person].[Id] AS [Id]
+ * SELECT [Person].[Gender],[Person].[Age],[Person].[CityId],[Person].[CreateTime],[Person].[EditTime],[Person].[Id]
    FROM [Person] AS [Person]
  */
 
@@ -16,7 +16,7 @@ List<Person> persons = q.Exclude(a => a.Name).ToList();
 //使用匿名类的方式排除多个字段
 persons = q.Exclude(a => new { a.Name, a.Age, a.EditTime, a.CityId, a.CreateTime }).ToList();
 /*
- * SELECT [Person].[Gender] AS [Gender],[Person].[Id] AS [Id] FROM [Person] AS [Person]
+ * SELECT [Person].[Gender],[Person].[Id] FROM [Person] AS [Person]
  */
 ```
 
@@ -28,9 +28,9 @@ var cities = this.DbContext.Query<City>().Exclude(a => a.Name)
       .ToList();
 /*
  * 生成的 sql 语句中不包含 Name 字段
- * SELECT [City].[ProvinceId] AS [ProvinceId],[City].[Id] AS [Id]
+ * SELECT [City].[ProvinceId],[City].[Id]
    ,[Province].[Id] AS [Id0]
-   ,[Person].[Gender] AS [Gender],[Person].[Age] AS [Age],[Person].[CityId] AS [CityId],[Person].[CreateTime] AS [CreateTime],[Person].[EditTime] AS [EditTime],[Person].[Id] AS [Id1]
+   ,[Person].[Gender],[Person].[Age],[Person].[CityId],[Person].[CreateTime],[Person].[EditTime],[Person].[Id] AS [Id1]
    FROM [City] AS [City] 
    INNER JOIN [Province] AS [Province] ON [City].[ProvinceId] = [Province].[Id]
    LEFT JOIN [Person] AS [Person] ON [City].[Id] = [Person].[CityId]
