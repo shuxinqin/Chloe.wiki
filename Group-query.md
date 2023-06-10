@@ -24,7 +24,7 @@ g.Select(a => new
  */
 
 
-//用法2
+//用法2：匿名类方式根据多个字段分组
 g = q.Where(a => a.Id > 0).GroupBy(a => new { a.Age, a.Id });
 g = g.Having(a => a.Age > 1 && Sql.Count() > 0);
 g.Select(a => new { a.Age, Count = Sql.Count(), Sum = Sql.Sum(a.Age), Max = Sql.Max(a.Age), Min = Sql.Min(a.Age), Avg = Sql.Average(a.Age) }).ToList();
