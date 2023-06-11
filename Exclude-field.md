@@ -19,6 +19,7 @@ persons = q.Exclude(a => new { a.Name, a.Age, a.EditTime, a.CityId, a.CreateTime
  * SELECT [Person].[Gender],[Person].[Id] FROM [Person] AS [Person]
  */
 
+
 //使用 new object[] 形式排除多个字段
 persons = q.Exclude(a => new object[] { a.Name, a.Age, a.EditTime, a.CityId, a.CreateTime }).ToList();
 /*
