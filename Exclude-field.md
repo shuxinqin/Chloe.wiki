@@ -18,6 +18,27 @@ persons = q.Exclude(a => new { a.Name, a.Age, a.EditTime, a.CityId, a.CreateTime
 /*
  * SELECT [Person].[Gender],[Person].[Id] FROM [Person] AS [Person]
  */
+
+//使用 new object[] 形式排除多个字段
+persons = q.Exclude(a => new object[] { a.Name, a.Age, a.EditTime, a.CityId, a.CreateTime }).ToList();
+/*
+ * SELECT [Person].[Gender],[Person].[Id] FROM [Person] AS [Person]
+ */
+```
+
+**在多表连接中使用：**
+```csharp
+var joinResults = q.LeftJoin<City>((person, city) => person.CityId == city.Id)
+                   .Select((person, city) => new { Person = person, City = city })
+                   .Exclude(a => new Object[] { a.Person.Name, a.City.Name })
+                   .ToList();
+/*
+ * 生成的 sql 语句中不包含 Name 字段
+ * SELECT [Person].[Gender],[Person].[Age],[Person].[CityId],[Person].[CreateTime],[Person].[EditTime],[Person].[Id]
+   ,[City].[ProvinceId],[City].[Id] AS [Id0] 
+   FROM [Person] AS [Person] 
+   LEFT JOIN [City] AS [City] ON [Person].[CityId] = [City].[Id]
+ */
 ```
 
 **在导航属性中使用：**
@@ -36,7 +57,6 @@ var cities = this.DbContext.Query<City>().Exclude(a => a.Name)
    LEFT JOIN [Person] AS [Person] ON [City].[Id] = [Person].[CityId]
    ORDER BY [City].[Id] ASC
  */
-
 ```
 
 更详细用法请参考 github 上的 [demo](https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo "demo") 。
