@@ -14,7 +14,7 @@
 * [排除字段](Exclude-field)
 * [分组查询](Group-query)
 * [聚合查询](Aggregate-query)
-* [Sql查询](wiki/Sql-query)
+* [Sql查询](Sql-query)
 * [插入数据](Insert)
 * [更新数据](Update)
 * [删除数据](Delete)
