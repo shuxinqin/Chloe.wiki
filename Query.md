@@ -32,11 +32,32 @@ q.Where(a => ids.Contains(a.Id)).ToList();
  
 /* in 子查询 */
 /* IQuery<T>.ToList().Contains() 方法组合就会生成 in 子查询 sql 语句 */
-persons = q.Where(a => this.DbContext.Query<City>().Select(c => c.Id).ToList().Contains((int)a.CityId)).ToList(); 
+IQuery<int> cityIdQuery = this.DbContext.Query<City>().Select(c => c.Id);
+persons = q.Where(a => !cityIdQuery.ToList().Contains((int)a.CityId)).ToList();   //注：cityIdQuery.ToList() 中的 ToList() 方法一定要写在 lambda 里
+
 /*
  * SELECT [Person].[Name],[Person].[Gender],[Person].[Age],[Person].[CityId],[Person].[CreateTime],[Person].[EditTime],[Person].[Id]
    FROM [Person] AS [Person] 
    WHERE [Person].[CityId] IN (SELECT [City].[Id] AS [C] FROM [City] AS [City])
+ */
+```
+**not in 查询：**
+```csharp
+List<int> ids = new List<int>() { 1, 2, 3 };
+q.Where(a => !ids.Contains(a.Id)).ToList();
+/*
+ * SELECT[Person].[Name],[Person].[Gender],[Person].[Age],[Person].[CityId],[Person].[CreateTime],[Person].[EditTime],[Person].[Id]
+   FROM[Person] AS[Person] 
+   WHERE NOT [Person].[Id] IN(1, 2, 3)
+ */
+ 
+/* not in 子查询 */
+IQuery<int> cityIdQuery = this.DbContext.Query<City>().Select(c => c.Id);
+persons = q.Where(a => !cityIdQuery.ToList().Contains((int)a.CityId)).ToList();   //注：cityIdQuery.ToList() 中的 ToList() 方法一定要写在 lambda 里
+/*
+ * SELECT [Person].[Name],[Person].[Gender],[Person].[Age],[Person].[CityId],[Person].[CreateTime],[Person].[EditTime],[Person].[Id]
+   FROM [Person] AS [Person] 
+   WHERE NOT [Person].[CityId] IN (SELECT [City].[Id] AS [C] FROM [City] AS [City])
  */
 ```
 **可以选取指定的字段，返回一个匿名类型：**
