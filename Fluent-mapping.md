@@ -64,8 +64,10 @@ public class PersonMap : EntityTypeBuilder<Person>
         this.Property(a => a.Gender).HasDbType(DbType.Int32);
         this.Property(a => a.CreateTime).UpdateIgnore(); //更新实体时不更新此字段
 
+        /* 配置导航属性关系 */
         this.HasOne(a => a.Ex).WithForeignKey(a => a.Id);
         this.HasOne(a => a.City).WithForeignKey(a => a.CityId);
+
         this.Ignore(a => a.NotMapped); //不映射任何字段
 
         /* global filter */
@@ -79,6 +81,7 @@ public class PersonExMap : EntityTypeBuilder<PersonEx>
         this.MapTo("PersonEx");
         this.Property(a => a.Id).IsPrimaryKey().IsAutoIncrement(false);
 
+        /* 配置导航属性关系 */
         this.HasOne(a => a.Owner).WithForeignKey(a => a.Id);
 
         /* global filter */
@@ -91,6 +94,8 @@ public class CityMap : EntityTypeBuilder<City>
     public CityMap()
     {
         this.Property(a => a.Id).IsAutoIncrement().IsPrimaryKey();
+
+        /* 配置导航属性关系 */
         this.HasMany(a => a.Persons);
         this.HasOne(a => a.Province).WithForeignKey(a => a.ProvinceId);
 
@@ -103,6 +108,8 @@ public class ProvinceMap : EntityTypeBuilder<Province>
     public ProvinceMap()
     {
         this.Property(a => a.Id).IsAutoIncrement().IsPrimaryKey();
+
+        /* 配置导航属性关系 */
         this.HasMany(a => a.Cities);
 
         //this.HasQueryFilter(a => a.Id > -3);
