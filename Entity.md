@@ -32,9 +32,10 @@ public class Person
 
     //[Column(IsRowVersion = true)]
     //public int RowVersion { get; set; }
-    
+
+    /* 1:1 */
     [Navigation("Id")]
-    public PersonEx Ex { get; set; } /* 1:1 */
+    public PersonEx Ex { get; set; }
     [NavigationAttribute("CityId")]
     public City City { get; set; }
 }
@@ -42,8 +43,9 @@ public class Person
 ```csharp
 public class PersonEx
 {
+    /* 1:1 */
     [Navigation("Id")]
-    public Person Owner { get; set; }  /* 1:1 */
+    public Person Owner { get; set; }
 
     [Column(IsPrimaryKey = true)]
     [NonAutoIncrement]
@@ -62,6 +64,7 @@ public class City
     [NavigationAttribute("ProvinceId")]
     public Province Province { get; set; }
 
+    /* N:1 */
     [NavigationAttribute]
     public List<Person> Persons { get; set; } = new List<Person>();
 }
@@ -72,6 +75,7 @@ public class Province
     public int Id { get; set; }
     public string Name { get; set; }
 
+    /* N:1 */
     [NavigationAttribute]
     public List<City> Cities { get; set; } = new List<City>();
 }
