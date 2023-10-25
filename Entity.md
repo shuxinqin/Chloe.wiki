@@ -36,6 +36,8 @@ public class Person
     /* 1:1 */
     [Navigation("Id")]
     public PersonEx Ex { get; set; }
+
+    /* 1:1 */
     [NavigationAttribute("CityId")]
     public City City { get; set; }
 }
@@ -64,7 +66,7 @@ public class City
     [NavigationAttribute("ProvinceId")]
     public Province Province { get; set; }
 
-    /* N:1 */
+    /* 1:N */
     [NavigationAttribute]
     public List<Person> Persons { get; set; } = new List<Person>();
 }
@@ -75,7 +77,7 @@ public class Province
     public int Id { get; set; }
     public string Name { get; set; }
 
-    /* N:1 */
+    /* 1:N */
     [NavigationAttribute]
     public List<City> Cities { get; set; } = new List<City>();
 }
