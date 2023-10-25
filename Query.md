@@ -26,8 +26,8 @@ List<int> ids = new List<int>() { 1, 2, 3 };
 q.Where(a => ids.Contains(a.Id)).ToList();
 /*
  * SELECT[Person].[Name],[Person].[Gender],[Person].[Age],[Person].[CityId],[Person].[CreateTime],[Person].[EditTime],[Person].[Id]
-   FROM[Person] AS[Person] 
-   WHERE[Person].[Id] IN(1, 2, 3)
+   FROM [Person] AS[Person] 
+   WHERE [Person].[Id] IN (1, 2, 3)
  */
  
 /* in 子查询 */
@@ -47,8 +47,8 @@ List<int> ids = new List<int>() { 1, 2, 3 };
 q.Where(a => !ids.Contains(a.Id)).ToList();
 /*
  * SELECT[Person].[Name],[Person].[Gender],[Person].[Age],[Person].[CityId],[Person].[CreateTime],[Person].[EditTime],[Person].[Id]
-   FROM[Person] AS[Person] 
-   WHERE NOT [Person].[Id] IN(1, 2, 3)
+   FROM [Person] AS[Person] 
+   WHERE NOT [Person].[Id] IN (1, 2, 3)
  */
  
 /* not in 子查询 */
