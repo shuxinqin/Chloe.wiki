@@ -33,11 +33,11 @@ public class Person
     //[Column(IsRowVersion = true)]
     //public int RowVersion { get; set; }
 
-    /* 1:1 */
+    /* 1:1，注：PersonEx 那边也要做相应的配置 */
     [Navigation("Id")]
     public PersonEx Ex { get; set; }
 
-    /* 1:1 */
+    /* 1:1，注：City 那边也要做相应的配置 */
     [NavigationAttribute("CityId")]
     public City City { get; set; }
 }
@@ -45,7 +45,7 @@ public class Person
 ```csharp
 public class PersonEx
 {
-    /* 1:1 */
+    /* 1:1，注：Person 那边也要做相应的配置 */
     [Navigation("Id")]
     public Person Owner { get; set; }
 
@@ -63,10 +63,11 @@ public class City
     public string Name { get; set; }
     public int ProvinceId { get; set; }
 
+    /* 1:1，注：Province 那边也要做相应的配置 */
     [NavigationAttribute("ProvinceId")]
     public Province Province { get; set; }
 
-    /* 1:N */
+    /* 1:N，注：Person 那边也要做相应的配置 */
     [NavigationAttribute]
     public List<Person> Persons { get; set; } = new List<Person>();
 }
@@ -77,7 +78,7 @@ public class Province
     public int Id { get; set; }
     public string Name { get; set; }
 
-    /* 1:N */
+    /* 1:N，注：City 那边也要做相应的配置 */
     [NavigationAttribute]
     public List<City> Cities { get; set; } = new List<City>();
 }
