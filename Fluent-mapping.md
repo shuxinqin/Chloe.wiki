@@ -1,4 +1,7 @@
 # Fluent mapping
+
+Chloe.ORM 除了使用特性的方式配置映射关系外，还支持 Fluent mapping。
+
 **1. 创建实体**
 ```csharp
 public class Person
