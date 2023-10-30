@@ -2,6 +2,8 @@
 
 Chloe.ORM 除了使用特性的方式配置映射关系外，还支持 Fluent mapping。
 
+个人建议使用 Fluent mapping，因为 Fluent mapping 使得实体更加纯粹，而且更方便支持或移植其它数据库。
+
 **1. 创建实体**
 ```csharp
 public class Person
