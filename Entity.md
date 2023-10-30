@@ -83,3 +83,5 @@ public class Province
     public List<City> Cities { get; set; } = new List<City>();
 }
 ```
+ 
+除了使用特性的方式配置映射关系外，还支持 Fluent mapping，详情参考 https://github.com/shuxinqin/Chloe/wiki/Fluent-mapping
