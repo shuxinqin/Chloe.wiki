@@ -43,6 +43,7 @@ public class PostgreSQL_StringLike_MethodHandler : IMethodHandler
 **2. 在程序启动时配置解析器**
 ```csharp
 PostgreSQLContext.SetMethodHandler("StringLike", new PostgreSQL_StringLike_MethodHandler());
+//其他库请调用其他库上下文对象下的 SetMethodHandler 方法设置。
 ```
 **3. 在 lambda 表达式中使用**
 ```csharp
