@@ -1,4 +1,7 @@
 # 设置方法解析器
+
+框架并未对数据库所有的特性做支持，有些函数或语法得需要自己翻译，Chloe.ORM 提供了相应的支持接口，参考如下：
+
 **例：对如下 StringLike 方法解析**
 ```csharp
 public static class DbFunctions
