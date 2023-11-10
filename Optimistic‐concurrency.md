@@ -74,6 +74,6 @@ dbContext.Delete(person);
  */
 ```
 
-**注：**如果调用 Update/Delete 方法后受影响的行数为 0，会引发 OptimisticConcurrencyException 异常。
+**注**：如果调用 Update/Delete 方法后受影响的行数为 0，会引发 OptimisticConcurrencyException 异常。
 
 目前 Chloe.ORM 对于行版本属性只支持 int、long 类型，如果是 SqlServer 还支持 Byte[] 类型（对应 SqlServer 的 timestamp 类型）。
