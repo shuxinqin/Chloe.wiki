@@ -18,7 +18,7 @@
 * [插入数据](Insert)
 * [更新数据](Update)
 * [删除数据](Delete)
-* [乐观并发(行版本)](Optimistic‐concurrency)
+* [乐观并发(行版本)](Optimistic-concurrency)
 * [存储过程](Procedure)
 * [存储过程(Oracle)](Oracle-procedure)
 * [事务](Transaction)
