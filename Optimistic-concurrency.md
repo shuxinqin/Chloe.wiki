@@ -47,7 +47,7 @@ person.Name = person.Name + "1";
 
 Console.WriteLine(person.RowVersion);  //此时输出版本号 1
 
-//执行更新时会自动加上 [Person].[RowVersion] = @P_2 作为更新条件，并将更新 RowVersion 字段
+//执行更新时会自动加上 [Person].[RowVersion] = @P_2 作为更新条件，并更新 RowVersion 字段
 dbContext.Update(person);
 /*
  * Input String @P_0 = 'Chloe1';
