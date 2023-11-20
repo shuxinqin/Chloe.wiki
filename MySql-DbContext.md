@@ -5,11 +5,11 @@
 ```csharp
 MySqlContext context = new MySqlContext(() =>
 {
-    IDbConnection conn = new MySqlConnection("Your connection string");  //需要自己引入数据库驱动包
+    IDbConnection conn = new MySqlConnection("Your connection string");  //需要自己引入数据库驱动
     return conn;
 });
-
 ```
+
 ASP.NET CORE 配置 Service：
 ```csharp
 public void ConfigureServices(IServiceCollection services)
@@ -20,7 +20,7 @@ public void ConfigureServices(IServiceCollection services)
     {
         MySqlContext context = new MySqlContext(() =>
         {
-            IDbConnection conn = new MySqlConnection("Your connection string");  //需要自己引入数据库驱动包
+            IDbConnection conn = new MySqlConnection("Your connection string");  //需要自己引入数据库驱动
             return conn;
         });
 
