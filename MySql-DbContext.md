@@ -23,6 +23,8 @@ public void ConfigureServices(IServiceCollection services)
             IDbConnection conn = new MySqlConnection("Your connection string");  //需要自己引入数据库驱动包
             return conn;
         });
+
+        return context;
     });
    
     //...
