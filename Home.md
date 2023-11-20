@@ -3,7 +3,7 @@
 
 A: 请查看 ex.Message、ex.StackTrace 以及 ex.InnerException.Message、ex.InnerException.StackTrace 查找关键错误信息，以及仔细查看使用文档。当然你也可以在 github 上提 issue 或者咨询作者，不过寻求帮助时一定要把问题描述清楚，比如用法、框架版本、数据库、错误异常 Message 和 StackTrace 等重要信息，最好能一次性提供（搭配代码、截图更佳），以便对方高效理解和排查问题，节省你我时间。
 
-**泰拳警告:** 经过多年更新和迭代，Chloe.ORM 在稳定和可靠性方面**遥遥领先**同等框架。根据以往排错经验，使用 Chloe.ORM 过程遇上问题的十有八九是开发者自己使用的姿势不对所致，因此遇上问题/异常一定要先自己尝试解决，**仔细查看使用文档和参考 github 上的 [demo](https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo "demo")（基本覆盖了所有用法）**，这才是最有效率的途径！
+**泰拳警告:** 经过多年更新和迭代，Chloe.ORM 在稳定和可靠性方面**遥遥领先**同类框架。根据以往排错经验，使用 Chloe.ORM 过程遇上问题的十有八九是开发者自己使用的姿势不对所致，因此遇上问题/异常一定要先自己尝试解决，**仔细查看使用文档和参考 github 上的 [demo](https://github.com/shuxinqin/Chloe/blob/master/src/ChloeDemo "demo")（基本覆盖了所有用法）**，这才是最有效率的途径！
 
 **Q: 查询如 q.Where(a => a.Name == "Chloe") 为什么生成的不是参数化 sql ？**
 
