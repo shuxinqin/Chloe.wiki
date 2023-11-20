@@ -49,7 +49,7 @@ var cities = this.DbContext.Query<City>().Exclude(a => a.Name)
       .Include(a => a.Province).ExcludeField(a => a.Name)
       .ToList();
 /*
- * 生成的 sql 语句中不包含 Name 字段
+ * 生成的 sql 语句中不会包含 City.Name、Person.Name、Province.Name 3个字段
  * SELECT [City].[ProvinceId],[City].[Id]
    ,[Province].[Id] AS [Id0]
    ,[Person].[Gender],[Person].[Age],[Person].[CityId],[Person].[CreateTime],[Person].[EditTime],[Person].[Id] AS [Id1]
