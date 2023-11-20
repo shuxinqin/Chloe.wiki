@@ -5,7 +5,7 @@
 ```csharp
 OracleContext context = new OracleContext(() =>
 {
-    OracleConnection oracleConnection = new OracleConnection("Your connection string");  //需要自己引入数据库驱动包
+    OracleConnection oracleConnection = new OracleConnection("Your connection string");  //需要自己引入数据库驱动
     OracleConnectionDecorator conn = new OracleConnectionDecorator(oracleConnection);  //OracleConnection 装饰器
     return conn;
 });
@@ -25,10 +25,12 @@ public void ConfigureServices(IServiceCollection services)
     {
         OracleContext context = new OracleContext(() =>
         {
-            OracleConnection oracleConnection = new OracleConnection("Your connection string");  //需要自己引入数据库驱动包
+            OracleConnection oracleConnection = new OracleConnection("Your connection string");  //需要自己引入数据库驱动
             OracleConnectionDecorator conn = new OracleConnectionDecorator(oracleConnection);  //OracleConnection 装饰器
             return conn;
         });
+
+        return context;
     });
    
     //...
