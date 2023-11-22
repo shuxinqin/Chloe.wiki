@@ -25,7 +25,7 @@ q.Where(a => a.Name.Contains("Chloe") || a.Name.StartsWith("C") || a.Name.EndsWi
 List<int> ids = new List<int>() { 1, 2, 3 };
 q.Where(a => ids.Contains(a.Id)).ToList();
 /*
- * SELECT[Person].[Name],[Person].[Gender],[Person].[Age],[Person].[CityId],[Person].[CreateTime],[Person].[EditTime],[Person].[Id]
+ * SELECT [Person].[Name],[Person].[Gender],[Person].[Age],[Person].[CityId],[Person].[CreateTime],[Person].[EditTime],[Person].[Id]
    FROM [Person] AS[Person] 
    WHERE [Person].[Id] IN (1, 2, 3)
  */
@@ -46,7 +46,7 @@ persons = q.Where(a => !cityIdQuery.ToList().Contains((int)a.CityId)).ToList(); 
 List<int> ids = new List<int>() { 1, 2, 3 };
 q.Where(a => !ids.Contains(a.Id)).ToList();
 /*
- * SELECT[Person].[Name],[Person].[Gender],[Person].[Age],[Person].[CityId],[Person].[CreateTime],[Person].[EditTime],[Person].[Id]
+ * SELECT [Person].[Name],[Person].[Gender],[Person].[Age],[Person].[CityId],[Person].[CreateTime],[Person].[EditTime],[Person].[Id]
    FROM [Person] AS[Person] 
    WHERE NOT [Person].[Id] IN (1, 2, 3)
  */
