@@ -12,7 +12,7 @@ PostgreSQLContext context = new PostgreSQLContext(() =>
 
 PostgreSQLContext 生成 sql 语句时**默认将表名和字段转成小写形式**，如需要修改该默认设置，操作如下：
 ```csharp
-context.ConvertToLowercase = false;
+context.Options.ConvertToLowercase = false;
 ```
 
 ASP.NET CORE 配置 Service：
