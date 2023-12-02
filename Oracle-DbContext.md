@@ -13,7 +13,7 @@ OracleContext context = new OracleContext(() =>
 
 OracleContext 生成 sql 语句时**默认将表名和字段转成大写形式**，如需要修改该默认设置，操作如下：
 ```csharp
-context.ConvertToUppercase = false;
+context.Options.ConvertToUppercase = false;
 ```
 
 ASP.NET CORE 配置 Service：
