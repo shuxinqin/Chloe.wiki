@@ -6,7 +6,7 @@ MsSqlContext dbContext = new MsSqlContext(connString);
 ```
 MsSqlContext 对象默认使用 ROWNUMBER 的分页方式，如果您的数据库是 SqlServer2012 或更高版本，可以切换使用 OFFSET FETCH 分页方式。
 ```csharp
-dbContext.PagingMode = PagingMode.OFFSET_FETCH;
+dbContext.Options.PagingMode = PagingMode.OFFSET_FETCH;
 ```
 ASP.NET CORE 配置 Service：
 ```csharp
