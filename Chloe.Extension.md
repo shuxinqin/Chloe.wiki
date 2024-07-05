@@ -10,15 +10,7 @@ List<PersonModel> personModels = context.Query<Person>().MapTo<PersonModel>().To
 /*或者*/
 List<PersonModel> personModels = context.Query<Person>().ToList<PersonModel>();
 ```
-#### 忽略查询字段：
-Ignore 扩展方法可实现查询数据时不包含某些字段。
-```csharp
-/* 查询 Person 表，但忽略掉 Name 和 Age 属性，生成的 sql 中不会包含 Name 和 Age 字段 */
-context.Query<Person>().Ignore("Name", "Age").ToList();
 
-/* 以 lambda 的方式 */
-context.Query<Person>().Ignore(a => new { a.Name, a.Age }).ToList();
-```
 #### 更新部分字段：
 UpdateOnly 扩展方法可实现更新部分字段。
 ```csharp
