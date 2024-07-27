@@ -11,7 +11,7 @@ Chloe.ORM 分片已实现分库分表、分页、聚合、分组聚合等功能�
 /// </summary>
 public class CreateTimeRoutingStrategy : RoutingStrategy<DateTime>, IRoutingStrategy
 {
-    public CreateTimeRoutingStrategy(OrderShardingRoute route) : base(route)
+    public CreateTimeRoutingStrategy(YourShardingRoute route) : base(route)
     {
 
     }
