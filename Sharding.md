@@ -3,7 +3,7 @@ Chloe.ORM 分片已实现分库分表、分页、聚合、分组聚合等功能�
 
 **1. 创建字段路由规则，实现 IRoutingStrategy 接口：**
 
-你的分片算法要写在此类里。下面是一个以创建时间 CreateTime 字段为分片键的路由规则例子。
+你的分片算法要写在此类里。下面是一个以创建时间 CreateTime 字段为分片键，按年分库月分表的路由规则例子。
 
 ```csharp
 /// <summary>
@@ -101,6 +101,7 @@ public class YourShardingRoute : IShardingRoute
     public IEnumerable<RouteTable> GetTables()
     {
         //todo：返回所有分表，具体如何构建 RouteTable 对象，请参考 demo
+        //注：框架不支持创建库和分表，需要您提前将库和分表建好！！！
     }
 
     /// <summary>
