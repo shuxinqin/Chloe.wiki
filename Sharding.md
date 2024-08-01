@@ -101,7 +101,7 @@ public class YourShardingRoute : IShardingRoute
     public IEnumerable<RouteTable> GetTables()
     {
         //todo：返回所有分表，具体如何构建 RouteTable 对象，请参考 demo
-        //注：框架不具有创建库和分表功能，需要您提前将库和分表建好！！！
+        //注：框架不具有自动建库和创建分表功能，需要您提前将库和分表建好！！！
     }
 
     /// <summary>
