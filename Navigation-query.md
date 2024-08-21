@@ -66,7 +66,8 @@ INNER JOIN `City` AS `T0` ON `T`.`Id` = `T0`.`ProvinceId`
 INNER JOIN `Person` AS `T1` ON `T0`.`Id` = `T1`.`CityId` 
 INNER JOIN `PersonProfile` AS `T2` ON `T1`.`Id` = `T2`.`Id`;
 
-SELECT `T3`.`Id`,`T3`.`ProfileId`,`T3`.`FilePath` FROM `Province` AS `T` 
+SELECT `T3`.`Id`,`T3`.`ProfileId`,`T3`.`FilePath` 
+FROM `Province` AS `T` 
 INNER JOIN `City` AS `T0` ON `T`.`Id` = `T0`.`ProvinceId` 
 INNER JOIN `Person` AS `T1` ON `T0`.`Id` = `T1`.`CityId` 
 INNER JOIN `PersonProfile` AS `T2` ON `T1`.`Id` = `T2`.`Id` 
