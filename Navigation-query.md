@@ -23,11 +23,11 @@ List<Province> results = dbContext.Query<Person>().IncludeAll().ToList();
 
 **拆分查询（SplitQuery）：**
 
-在导航属性 1:N 查询时，默认只生成一个 sql 执行查询，如下：
+在导航属性 1:N 查询时，默认只生成一条 left join 的 sql 语句执行查询，如下：
 
 ```csharp
 List<Province> provinces = provinceQuery.IncludeAll().OrderBy(a => a.Id).ToList();
-/*默认只会生成一个 sql 语句
+/*只会生成一条包含多个 left join 的 sql 语句
 SELECT `T`.`Id`,`T`.`Name`,`T0`.`Id` AS `Id0`,`T0`.`Name` AS `Name0`,`T0`.`ProvinceId`,`T1`.`Name` AS `Name1`,`T1`.`Gender`,`T1`.`Age`,`T1`.`CityId`,`T1`.`CreateTime`,`T1`.`EditTime`,`T1`.`RowVersion`,`T1`.`Id` AS `Id1`,`T2`.`Id` AS `Id2`,`T2`.`IdNumber`,`T2`.`BirthDay`,`T3`.`Id` AS `Id3`,`T3`.`ProfileId`,`T3`.`FilePath` 
 FROM `Province` AS `T` 
 LEFT JOIN `City` AS `T0` ON `T`.`Id` = `T0`.`ProvinceId` 
@@ -37,9 +37,9 @@ LEFT JOIN `ProfileAnnex` AS `T3` ON `T2`.`Id` = `T3`.`ProfileId`
 ORDER BY `T`.`Id` ASC,`T0`.`Id` ASC,`T2`.`Id` ASC
 */
 ```
-如上查询默认只会生成一个 sql 语句，假如关联的表多，数据一旦多起来，left join 的结果数据量会非常大，会严重影响查询效率。因此，可以使用拆分查询，如下：
+如上查询默认只会生成一条包含了多个 left join 的 sql 语句，假如关联的表多，数据一旦多起来，left join 的结果数据量会非常大，会严重影响查询效率。因此，可以使用拆分查询，如下：
 ```csharp
-//调用 SplitQuery 方法，会拆分生成多个查询语句
+//调用 SplitQuery 方法，会拆分生成多条查询语句
 List<Province> provinces = provinceQuery.IncludeAll().SplitQuery().OrderBy(a => a.Id).ToList();
 /*少量数据则会使用 in 查询
 SELECT `T`.`Id`,`T`.`Name` FROM `Province` AS `T` ORDER BY `T`.`Id` ASC;
