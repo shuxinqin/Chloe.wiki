@@ -23,7 +23,7 @@ List<Province> results = dbContext.Query<Person>().IncludeAll().ToList();
 
 **拆分查询（SplitQuery）：**
 
-在导航属性 1:N 查询时，默认只生成一条 left join 的 sql 语句执行查询，如下：
+在导航属性 1:N 查询时，默认只生成一条包含多个 left join 的 sql 语句执行查询，如下：
 
 ```csharp
 List<Province> provinces = provinceQuery.IncludeAll().OrderBy(a => a.Id).ToList();
