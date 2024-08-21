@@ -28,7 +28,8 @@ List<Province> results = dbContext.Query<Person>().IncludeAll().ToList();
 ```csharp
 List<Province> provinces = provinceQuery.IncludeAll().OrderBy(a => a.Id).ToList();
 /*默认只会生成一个 sql 语句
-SELECT `T`.`Id`,`T`.`Name`,`T0`.`Id` AS `Id0`,`T0`.`Name` AS `Name0`,`T0`.`ProvinceId`,`T1`.`Name` AS `Name1`,`T1`.`Gender`,`T1`.`Age`,`T1`.`CityId`,`T1`.`CreateTime`,`T1`.`EditTime`,`T1`.`RowVersion`,`T1`.`Id` AS `Id1`,`T2`.`Id` AS `Id2`,`T2`.`IdNumber`,`T2`.`BirthDay`,`T3`.`Id` AS `Id3`,`T3`.`ProfileId`,`T3`.`FilePath` FROM `Province` AS `T` 
+SELECT `T`.`Id`,`T`.`Name`,`T0`.`Id` AS `Id0`,`T0`.`Name` AS `Name0`,`T0`.`ProvinceId`,`T1`.`Name` AS `Name1`,`T1`.`Gender`,`T1`.`Age`,`T1`.`CityId`,`T1`.`CreateTime`,`T1`.`EditTime`,`T1`.`RowVersion`,`T1`.`Id` AS `Id1`,`T2`.`Id` AS `Id2`,`T2`.`IdNumber`,`T2`.`BirthDay`,`T3`.`Id` AS `Id3`,`T3`.`ProfileId`,`T3`.`FilePath` 
+FROM `Province` AS `T` 
 LEFT JOIN `City` AS `T0` ON `T`.`Id` = `T0`.`ProvinceId` 
 LEFT JOIN `Person` AS `T1` ON `T0`.`Id` = `T1`.`CityId` 
 INNER JOIN `PersonProfile` AS `T2` ON `T1`.`Id` = `T2`.`Id` 
@@ -41,11 +42,14 @@ ORDER BY `T`.`Id` ASC,`T0`.`Id` ASC,`T2`.`Id` ASC
 //调用 SplitQuery 方法，会拆分生成多个查询语句
 List<Province> provinces = provinceQuery.IncludeAll().SplitQuery().OrderBy(a => a.Id).ToList();
 /*少量数据则会使用 in 查询
-SELECT `T`.`Id`,`T`.`Name` FROM `Province` AS `T` WHERE `T`.`Id` > -3 ORDER BY `T`.`Id` ASC;
+SELECT `T`.`Id`,`T`.`Name` FROM `Province` AS `T` ORDER BY `T`.`Id` ASC;
 
 SELECT `T`.`Id`,`T`.`Name`,`T`.`ProvinceId` FROM `City` AS `T` WHERE `T`.`ProvinceId` IN (1,2,3,4,5);
 
-SELECT `T`.`Name`,`T`.`Gender`,`T`.`Age`,`T`.`CityId`,`T`.`CreateTime`,`T`.`EditTime`,`T`.`RowVersion`,`T`.`Id`,`T0`.`Id` AS `Id0`,`T0`.`IdNumber`,`T0`.`BirthDay` FROM `Person` AS `T` INNER JOIN `PersonProfile` AS `T0` ON (`T`.`Id` = `T0`.`Id` AND `T0`.`Id` > -1) WHERE `T`.`CityId` IN (1,2,3,4,5,6,7,8,9,10,11,12,13,14);
+SELECT `T`.`Name`,`T`.`Gender`,`T`.`Age`,`T`.`CityId`,`T`.`CreateTime`,`T`.`EditTime`,`T`.`RowVersion`,`T`.`Id`,`T0`.`Id` AS `Id0`,`T0`.`IdNumber`,`T0`.`BirthDay` 
+FROM `Person` AS `T` 
+INNER JOIN `PersonProfile` AS `T0` ON `T`.`Id` = `T0`.`Id` 
+WHERE `T`.`CityId` IN (1,2,3,4,5,6,7,8,9,10,11,12,13,14);
 
 SELECT `T`.`Id`,`T`.`ProfileId`,`T`.`FilePath` FROM `ProfileAnnex` AS `T` WHERE `T`.`ProfileId` IN (1,2,3,4,5,6,7,8,9,10,...);
 */
@@ -55,7 +59,8 @@ SELECT `T`.`Id`,`T`.`Name` FROM `Province` AS `T` ORDER BY `T`.`Id` ASC;
 
 SELECT `T0`.`Id`,`T0`.`Name`,`T0`.`ProvinceId` FROM `Province` AS `T` INNER JOIN `City` AS `T0` ON `T`.`Id` = `T0`.`ProvinceId`;
 
-SELECT `T1`.`Name`,`T1`.`Gender`,`T1`.`Age`,`T1`.`CityId`,`T1`.`CreateTime`,`T1`.`EditTime`,`T1`.`RowVersion`,`T1`.`Id`,`T2`.`Id` AS `Id0`,`T2`.`IdNumber`,`T2`.`BirthDay` FROM `Province` AS `T` 
+SELECT `T1`.`Name`,`T1`.`Gender`,`T1`.`Age`,`T1`.`CityId`,`T1`.`CreateTime`,`T1`.`EditTime`,`T1`.`RowVersion`,`T1`.`Id`,`T2`.`Id` AS `Id0`,`T2`.`IdNumber`,`T2`.`BirthDay` 
+FROM `Province` AS `T` 
 INNER JOIN `City` AS `T0` ON `T`.`Id` = `T0`.`ProvinceId` 
 INNER JOIN `Person` AS `T1` ON `T0`.`Id` = `T1`.`CityId` 
 INNER JOIN `PersonProfile` AS `T2` ON `T1`.`Id` = `T2`.`Id`;
