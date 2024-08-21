@@ -36,7 +36,7 @@ LEFT JOIN `ProfileAnnex` AS `T3` ON `T2`.`Id` = `T3`.`ProfileId`
 ORDER BY `T`.`Id` ASC,`T0`.`Id` ASC,`T2`.`Id` ASC
 */
 ```
-如上查询默认只会生成一个 sql 语句，假如关联的表多，数据一旦多起来，join 的结果数据量会非常大，会严重影响查询效率。因此，可以使用拆分查询，如下：
+如上查询默认只会生成一个 sql 语句，假如关联的表多，数据一旦多起来，left join 的结果数据量会非常大，会严重影响查询效率。因此，可以使用拆分查询，如下：
 ```csharp
 //调用 SplitQuery 方法，会拆分生成多个查询语句
 List<Province> provinces = provinceQuery.IncludeAll().SplitQuery().OrderBy(a => a.Id).ToList();
