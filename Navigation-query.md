@@ -51,7 +51,8 @@ FROM `Person` AS `T`
 INNER JOIN `PersonProfile` AS `T0` ON `T`.`Id` = `T0`.`Id` 
 WHERE `T`.`CityId` IN (1,2,3,4,5,6,7,8,9,10,11,12,13,14);
 
-SELECT `T`.`Id`,`T`.`ProfileId`,`T`.`FilePath` FROM `ProfileAnnex` AS `T` WHERE `T`.`ProfileId` IN (1,2,3,4,5,6,7,8,9,10,...);
+SELECT `T`.`Id`,`T`.`ProfileId`,`T`.`FilePath` FROM `ProfileAnnex` AS `T` 
+WHERE `T`.`ProfileId` IN (1,2,3,4,5,6,7,8,9,10,...);
 */
 
 /*如果查询的数据数量过多，会生成多表 inner join 查询
