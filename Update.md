@@ -3,8 +3,7 @@ Chloe 支持两种数据更新方式。
 
 **1.实体更新：**
 ```csharp
-Person person = new Person();
-person.Id = 1;
+Person person = dbContext.Query<Person>().Where(a => a.Id ==1);
 person.Name = "Chloe";
 person.Age = 28;
 person.Gender = Gender.Male;
@@ -27,6 +26,8 @@ dbContext.Update(person);
 /*
  * 支持只更新属性值已变的属性
  */
+
+person = dbContext.Query<Person>().Where(a => a.Id ==1);
 
 /* 在修改实体属性前让上下文跟踪实体 */
 dbContext.TrackEntity(person);
