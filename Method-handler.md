@@ -23,7 +23,7 @@ public class PostgreSQL_StringLike_MethodHandler : IMethodHandler
     /// <returns></returns>
     public bool CanProcess(DbMethodCallExpression exp)
     {
-        if (exp.Method.DeclaringType != typeof(DbFunctions))
+        if (exp.Method.DeclaringType != typeof(DbFunctions) || exp.Method.Name != "StringLike")
             return false;
 
         return true;
