@@ -1,5 +1,5 @@
 # 基本查询
-**根据 Id 查询出一个 User 对象：**
+**根据 Id 查询出一个 Person 对象：**
 ```csharpfgtnhaaaaaaaaaaaaaa
 IQuery<Person> q = dbContext.Query<Person>();
 
