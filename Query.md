@@ -1,6 +1,6 @@
 # 基本查询
 **根据 Id 查询出一个 Person 对象：**
-```csharpfgtnhaaaaaaaaaaaaaa
+```csharp
 IQuery<Person> q = dbContext.Query<Person>();
 
 q.Where(a => a.Id == 1).FirstOrDefault();
